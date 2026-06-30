@@ -11,7 +11,7 @@ import {
   FaSearch,
   FaFilter
 } from 'react-icons/fa';
-import { dummyEvents } from '../data/dummyEvents'; // Using dummy data
+import { dummyEvents } from '../../data/dummyEvents'; // Using dummy data
 
 const AdminDashboard = () => {
   const [events, setEvents] = useState([]);

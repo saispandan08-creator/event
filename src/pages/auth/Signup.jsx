@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { FaUserPlus, FaUser, FaEnvelope, FaLock, FaArrowRight, FaCheck, FaGoogle } from 'react-icons/fa';
-import { signUpWithEmail, signInWithGoogle } from '../firebase';
+import { signUpWithEmail, signInWithGoogle } from '../../firebase';
 
 const Signup = () => {
     const [name, setName] = useState('');

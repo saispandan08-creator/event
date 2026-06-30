@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import { getFirestore, collection, addDoc, getDocs, query, where, doc, setDoc, getDoc } from 'firebase/firestore';
+import { getFirestore, collection, getDocs, query, doc, setDoc } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDu-G_VIhUXUI2DZMXmVFHjJCYCK3RkCOo",
@@ -135,7 +135,7 @@ const FirebaseTest = () => {
 
     try {
       // Test 1: Firebase Initialization
-      const { app, auth, db } = await testFirebaseInitialization();
+      const { auth, db } = await testFirebaseInitialization();
 
       // Test 2: Authentication
       const user = await testAuth(auth);

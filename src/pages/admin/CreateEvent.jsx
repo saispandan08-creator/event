@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Button from '../components/Button';
-import { createEvent } from '../firebase/firestore';
-import { auth } from '../firebase';
+import Button from '../../components/Button';
+import { createEvent } from '../../firebase/firestore';
+import { auth } from '../../firebase';
 
 const CreateEvent = () => {
   const [formData, setFormData] = useState({

@@ -14,8 +14,8 @@ import {
   FaSortAmountDown,
   FaSortAmountUp
 } from 'react-icons/fa';
-import { dummyUsers } from '../data/dummyUsers';
-import { dummyEvents } from '../data/dummyEvents';
+import { dummyUsers } from '../../data/dummyUsers';
+import { dummyEvents } from '../../data/dummyEvents';
 import './AdminUsers.css';
 
 const AdminUsers = () => {

@@ -117,7 +117,7 @@ const Home = () => {
                 <FaUsers />
               </div>
               <h3>Easy Registration</h3>
-              <p>Quick and simple sign-up process with QR code ticket generation.</p>
+              <p>Quick and simple sign-up process for all campus events.</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon">

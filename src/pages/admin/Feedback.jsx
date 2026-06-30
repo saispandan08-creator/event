@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import Button from "../components/Button";
+import Button from "../../components/Button";
 import { FiArrowLeft, FiStar, FiCheckCircle } from "react-icons/fi";
-import { submitFeedback, auth } from "../firebase";
+import { submitFeedback, auth } from "../../firebase";
 
 const Feedback = () => {
   const { id } = useParams();

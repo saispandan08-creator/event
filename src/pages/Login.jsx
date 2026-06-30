@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { FaUser, FaLock, FaArrowRight, FaGoogle, FaGithub } from 'react-icons/fa';
+import { FaUser, FaLock, FaArrowRight, FaGoogle } from 'react-icons/fa';
 import { signInWithEmail, signInWithGoogle, getUserRole, getUserData } from '../firebase';
 
 const Login = () => {

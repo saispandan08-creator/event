@@ -3,21 +3,17 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getEventById, registerForEvent, checkRegistration, auth } from '../firebase';
 import Button from '../components/Button';
 import { FiArrowLeft, FiCheckCircle, FiCalendar, FiMapPin, FiDownload } from 'react-icons/fi';
-import QRCode from 'react-qr-code';
-import emailjs from '@emailjs/browser';
 
 const RegisterEvent = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [event, setEvent] = useState(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [qrValue, setQrValue] = useState('');
   const [ticketInfo, setTicketInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [registering, setRegistering] = useState(false);
   const [error, setError] = useState(null);
   const [alreadyRegistered, setAlreadyRegistered] = useState(false);
-  const qrRef = useRef();
   const user = auth.currentUser;
 
   const [formData, setFormData] = useState({
@@ -99,9 +95,11 @@ const RegisterEvent = () => {
 
         console.log('Registration successful with ID:', regId);
 
-        // Create a payload for the QR code (will be updated with registration ID from Firebase)
+        console.log('Registration successful with ID:', regId);
+
+        // Create ticket info
         const ticketInfo = {
-          registrationId: regId, // Filled after successful registration
+          registrationId: regId,
           eventId: event.id,
           eventName: event.title,
           name: formData.fullName,
@@ -109,43 +107,7 @@ const RegisterEvent = () => {
           timestamp: new Date().toISOString()
         };
 
-        const qrDataStr = JSON.stringify(ticketInfo);
-        setQrValue(qrDataStr);
         setTicketInfo(ticketInfo);
-
-        // Generate a public URL for the QR code image so it can be embedded in the email
-        const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrDataStr)}`;
-
-        // Send the email using EmailJS
-        emailjs
-          .send(
-             'service_33euagx',
-             'template_q7lu3ds',
-              {
-                to_name: formData.fullName,
-                to_email: formData.email,
-                event_name: event.title,
-                event_date: event.date ? new Date(event.date).toLocaleDateString() : 'TBD',
-                registration_time: new Date().toLocaleString(),
-                qr_data: qrDataStr,
-                // Keep multiple keys to match whatever variable name is used in EmailJS template
-                qr_image_url: qrImageUrl,
-                qr_code_url: qrImageUrl,
-                qr_link: qrImageUrl
-              },
-              {
-                publicKey: 'nZwZpCXzr63LS7H1C',
-              }
-            )
-          .then(
-            () => {
-              console.log('Email sent successfully!');
-            },
-            (error) => {
-              console.error('Failed to send email...', error);
-              // Don't alert error, just log it since registration was successful
-            }
-          );
 
         setIsSubmitted(true);
       } catch (error) {
@@ -208,14 +170,8 @@ const RegisterEvent = () => {
           <FiCheckCircle style={{ fontSize: '4.5rem', color: '#48bb78', marginBottom: '1.5rem' }} />
           <h2 style={{ marginBottom: '1rem', color: '#2d3748' }}>Registration Successful!</h2>
           <p style={{ color: 'var(--secondary)', fontSize: '1.05rem', marginBottom: '1.5rem' }}>
-            Your spot for <strong>{event.title}</strong> has been confirmed. Below is your entry ticket. <br/><br/>
-            An email with your ticket details has been sent to <strong>{formData.email}</strong>.
+            Your spot for <strong>{event.title}</strong> has been confirmed. Below is your entry ticket.
           </p>
-
-          <div style={{ background: '#fff', padding: '1.5rem', border: '1px solid #e2e8f0', borderRadius: '12px', display: 'inline-block', marginBottom: '1.5rem' }}>
-            <QRCode ref={qrRef} value={qrValue} size={180} />
-            <p style={{ marginTop: '1rem', fontWeight: 'bold', fontSize: '0.9rem', color: '#4a5568' }}>Scan for Entry</p>
-          </div>
 
           {ticketInfo && (
             <div style={{ textAlign: 'left', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1rem 1.25rem', marginBottom: '1.5rem' }}>

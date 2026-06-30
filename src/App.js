@@ -11,7 +11,6 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminUsers from './pages/AdminUsers';
 import CreateEvent from './pages/CreateEvent';
 import RegisterEvent from './pages/RegisterEvent';
-import Attendance from './pages/Attendance';
 import Feedback from './pages/Feedback';
 import Profile from './pages/user/Profile';
 import FirebaseTest from './pages/FirebaseTest';
@@ -128,7 +127,6 @@ function App() {
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/admin/users" element={<AdminUsers />} />
               <Route path="/admin/create" element={<CreateEvent />} />
-              <Route path="/admin/attendance" element={<Attendance />} />
             </Route>
 
             {/* Default redirect */}

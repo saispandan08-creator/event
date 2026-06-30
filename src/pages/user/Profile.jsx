@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { FaCalendarAlt, FaMapMarkerAlt, FaClock, FaCheckCircle, FaTimesCircle, FaUser, FaEnvelope, FaGraduationCap, FaTicketAlt, FaSync, FaEdit, FaSave } from 'react-icons/fa';
 import { UserContext } from '../../context/UserContext';
@@ -13,7 +13,7 @@ const Profile = () => {
     const [isEditing, setIsEditing] = useState(false);
     const [editedData, setEditedData] = useState({});
 
-    const fetchRegisteredEvents = async () => {
+    const fetchRegisteredEvents = useCallback(async () => {
         if (user) {
             setLoading(true);
             const events = await getUserRegisteredEvents(user.uid);
@@ -24,13 +24,13 @@ const Profile = () => {
             setRegisteredEvents([]);
             setLoading(false);
         }
-    };
+    }, [user]);
 
     useEffect(() => {
         if (!userLoading) {
             fetchRegisteredEvents();
         }
-    }, [user, userLoading]);
+    }, [user, userLoading, fetchRegisteredEvents]);
 
     const handleEditToggle = () => {
         if (isEditing) {

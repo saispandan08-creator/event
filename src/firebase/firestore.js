@@ -174,17 +174,6 @@ export const registerForEvent = async (eventId, userId, userData) => {
       throw new Error('Already registered for this event');
     }
 
-    // Create QR data
-    const qrData = JSON.stringify({
-      registrationId: null, // Will be set after document creation
-      eventId,
-      eventName: userData.eventName,
-      userId,
-      userName: userData.fullName,
-      studentId: userData.studentId || 'N/A',
-      timestamp: new Date().toISOString()
-    });
-
     const registrationData = {
       eventId,
       userId,
@@ -192,26 +181,12 @@ export const registerForEvent = async (eventId, userId, userData) => {
       userEmail: userData.email,
       studentId: userData.studentId || '',
       department: userData.department,
-      qrData,
       registeredAt: serverTimestamp(),
       checkedIn: false,
       checkedInAt: null
     };
 
     const docRef = await addDoc(collection(db, 'registrations'), registrationData);
-
-    // Update QR data with registration ID
-    const updatedQrData = JSON.stringify({
-      registrationId: docRef.id,
-      eventId,
-      eventName: userData.eventName,
-      userId,
-      userName: userData.fullName,
-      studentId: userData.studentId || 'N/A',
-      timestamp: new Date().toISOString()
-    });
-
-    await updateDoc(doc(db, 'registrations', docRef.id), { qrData: updatedQrData });
 
     // Update event registration count
     await updateEventRegistrationCount(eventId, 1);
@@ -322,124 +297,6 @@ const updateEventRegistrationCount = async (eventId, incrementValue) => {
       ...eventsCache[index],
       registrations: (eventsCache[index].registrations || 0) + incrementValue
     };
-  }
-};
-
-// ==================== ATTENDANCE ====================
-
-/**
- * Record attendance for event
- * @param {string} registrationId - Registration ID
- * @param {string} eventId - Event ID
- * @param {string} adminId - Admin user ID who scanned
- * @returns {Promise<string>} - Attendance record ID
- */
-export const recordAttendance = async (registrationId, eventId, adminId) => {
-  try {
-    // Get registration details
-    const registrationDoc = await getDoc(doc(db, 'registrations', registrationId));
-    if (!registrationDoc.exists()) {
-      throw new Error('Registration not found');
-    }
-
-    const registration = registrationDoc.data();
-
-    // Check if already checked in
-    if (registration.checkedIn) {
-      throw new Error('Already checked in for this event');
-    }
-
-    // Create attendance record
-    const attendanceData = {
-      eventId,
-      registrationId,
-      userId: registration.userId,
-      userName: registration.userName || '',
-      studentId: registration.studentId || '',
-      usn: registration.studentId || '',
-      scannedBy: adminId,
-      scannedAt: serverTimestamp(),
-      isValid: true
-    };
-
-    const docRef = await addDoc(collection(db, 'attendance'), attendanceData);
-
-    // Update registration check-in status
-    await updateRegistrationCheckIn(registrationId, true);
-
-    return docRef.id;
-  } catch (error) {
-    console.error('Error recording attendance:', error);
-    throw error;
-  }
-};
-
-/**
- * Get all attendance for an event
- * @param {string} eventId - Event ID
- * @returns {Promise<Array>} - Array of attendance records
- */
-export const getAttendanceByEvent = async (eventId) => {
-  try {
-    const attendanceQuery = query(
-      collection(db, 'attendance'),
-      where('eventId', '==', eventId),
-      orderBy('scannedAt', 'desc')
-    );
-    const querySnapshot = await getDocs(attendanceQuery);
-    return querySnapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-  } catch (error) {
-    console.error('Error getting attendance by event:', error);
-    return [];
-  }
-};
-
-/**
- * Verify QR code and get registration details
- * @param {string} qrData - QR code data string
- * @returns {Promise<object>} - Registration details or throws error
- */
-export const verifyQrCode = async (qrData) => {
-  try {
-    const parsedData = JSON.parse(qrData);
-
-    if (!parsedData.registrationId) {
-      throw new Error('Invalid QR code format - missing registration ID');
-    }
-
-    const registrationDoc = await getDoc(doc(db, 'registrations', parsedData.registrationId));
-    if (!registrationDoc.exists()) {
-      throw new Error('Registration not found');
-    }
-
-    const registration = { id: registrationDoc.id, ...registrationDoc.data() };
-
-    // Try to parse stored qrData for display-friendly metadata
-    let qrMeta = null;
-    try {
-      qrMeta = registration.qrData ? JSON.parse(registration.qrData) : null;
-    } catch {
-      qrMeta = null;
-    }
-
-    if (registration.checkedIn) {
-      throw new Error('Already checked in for this event');
-    }
-
-    return {
-      ...registration,
-      registrationId: registration.id,
-      name: qrMeta?.userName || qrMeta?.name || registration.userName || '',
-      eventName: qrMeta?.eventName || registration.eventName || '',
-      timestamp: qrMeta?.timestamp || null,
-      studentId: qrMeta?.studentId || registration.studentId || ''
-    };
-  } catch (error) {
-    console.error('Error verifying QR code:', error);
-    throw error;
   }
 };
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { sendPasswordReset } from '../firebase';
-import Button from '../components/Button';
+import { sendPasswordReset } from '../../firebase';
+import Button from '../../components/Button';
 import { FiMail, FiCheckCircle, FiArrowLeft } from 'react-icons/fi';
 
 const ForgotPassword = () => {

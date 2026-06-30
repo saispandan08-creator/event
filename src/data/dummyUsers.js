@@ -7,8 +7,15 @@ export const dummyUsers = [
         year: '3rd Year',
         bio: 'A passionate developer and tech enthusiast, always ready to learn and collaborate on exciting projects.',
         role: 'user',
-        registrations: 3,
-        attended: 2,
+        registrations: [
+            { eventId: 1, registrationId: 'reg1', checkedIn: true },
+            { eventId: 4, registrationId: 'reg2', checkedIn: true },
+            { eventId: 9, registrationId: 'reg3', checkedIn: false },
+        ],
+        attended: [
+            { eventId: 1 },
+            { eventId: 4 },
+        ],
     },
     {
         uid: 'user2',
@@ -18,8 +25,19 @@ export const dummyUsers = [
         year: '4th Year',
         bio: 'Future mechanical engineer, interested in robotics and automation.',
         role: 'user',
-        registrations: 5,
-        attended: 4,
+        registrations: [
+            { eventId: 3, registrationId: 'reg4', checkedIn: true },
+            { eventId: 8, registrationId: 'reg5', checkedIn: true },
+            { eventId: 11, registrationId: 'reg6', checkedIn: true },
+            { eventId: 12, registrationId: 'reg7', checkedIn: false },
+            { eventId: 15, registrationId: 'reg8', checkedIn: true },
+        ],
+        attended: [
+            { eventId: 3 },
+            { eventId: 8 },
+            { eventId: 11 },
+            { eventId: 15 },
+        ],
     },
     {
         uid: 'user3',
@@ -29,8 +47,13 @@ export const dummyUsers = [
         year: '2nd Year',
         bio: 'Exploring the world of genetics and molecular biology.',
         role: 'user',
-        registrations: 2,
-        attended: 1,
+        registrations: [
+            { eventId: 5, registrationId: 'reg9', checkedIn: true },
+            { eventId: 7, registrationId: 'reg10', checkedIn: false },
+        ],
+        attended: [
+            { eventId: 5 },
+        ],
     },
     {
         uid: 'admin1',
@@ -40,7 +63,7 @@ export const dummyUsers = [
         year: 'N/A',
         bio: 'Administrator for the Campus Events platform.',
         role: 'admin',
-        registrations: 0,
-        attended: 0,
+        registrations: [],
+        attended: [],
     },
 ];

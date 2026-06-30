@@ -59,10 +59,6 @@ const Navbar = ({ userRole, onLogout }) => {
                   <FiPlusSquare className="nav-icon" />
                   <span>Create Event</span>
                 </Link>
-                <Link to="/admin/attendance" className={`nav-item ${location.pathname === '/admin/attendance' ? 'active' : ''}`} onClick={closeMenu}>
-                  <FiUser className="nav-icon" />
-                  <span>Scan QR</span>
-                </Link>
               </>
             ) : (
               <>
